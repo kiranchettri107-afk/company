@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Accounting Data - Google Traders</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f4f6;
+    color: #111827;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+.company-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.company-header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.company-header p {
+    margin: 6px 0;
+    color: #555;
+}
+
+.section {
+    margin-top: 35px;
+}
+
+.section-title {
+    background: #1f2937;
+    color: white;
+    padding: 12px 15px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 7px 7px 0 0;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.search {
+    flex: 1;
+    min-width: 250px;
+}
+
+.search input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.main-btn {
+    background: #2563eb;
+    color: white;
+    padding: 11px 15px;
+}
+
+.main-btn:hover {
+    background: #1d4ed8;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th,
+td {
+    border: 1px solid #777;
+    padding: 9px 8px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+th {
+    background: #f1f1f1;
+    font-weight: bold;
+}
+
+td.left {
+    text-align: left;
+}
+
+.copy-cell {
+    cursor: pointer;
+}
+
+.copy-cell:hover {
+    background: #eaf2ff;
+}
+
+.copy-btn {
+    background: #e5e7eb;
+    color: #111827;
+    padding: 4px 8px;
+    margin-left: 5px;
+    font-size: 11px;
+}
+
+.copy-btn:hover {
+    background: #d1d5db;
+}
+
+.recent-copy {
+    background: #dcfce7 !important;
+    box-shadow: inset 0 0 0 2px #22c55e;
+    transition: all 0.25s ease;
+}
+
+.tax {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.exempt {
+    color: #166534;
+    font-weight: bold;
+}
+
+.total-row {
+    background: #f3f4f6;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.meta {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9fafb;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.note {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.summary-box {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.summary-box strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 18px;
+}
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #111827;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .3s;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media print {
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+        max-width: none;
+        padding: 10px;
+    }
+
+    .toolbar,
+    .copy-btn {
+        display: none !important;
+    }
+
+    .section-title {
+        color: black;
+        background: white;
+        border: 1px solid #777;
+    }
+}
+
+@media(max-width:600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .company-header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="company-header">
+        <h1>Google Traders</h1>
+        <p>Tulsipur Dang</p>
+        <p><strong>Accounting Data</strong></p>
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- GROUP CREATE -->
+    <!-- ========================= -->
+
+    <div class="section">
+
+        <div class="section-title">
+            Group Create
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Under</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td class="left">
+                            <span class="copy-cell"
+                                  onclick="copyText('Outstanding Expenses')">
+                                Outstanding Expenses
+                            </span>
+
+                            <button class="copy-btn"
+                                    onclick="copyText('Outstanding Expenses')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>
+                            Current Liabilities
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="left">
+                            <span class="copy-cell"
+                                  onclick="copyText('Shareholders')">
+                                Shareholders
+                            </span>
+
+                            <button class="copy-btn"
+                                    onclick="copyText('Shareholders')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>
+                            Capital
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- LEDGER OPENING BALANCE -->
+    <!-- ========================= -->
+
+    <div class="section">
+
+        <div class="section-title">
+            Ledger Opening Balance
+        </div>
+
+        <div class="toolbar">
+
+            <div class="search">
+                <input
+                    type="text"
+                    id="ledgerSearch"
+                    placeholder="Search ledger name..."
+                    onkeyup="searchLedger()">
+            </div>
+
+            <button class="main-btn"
+                    onclick="copyAllLedgers()">
+                📋 Copy All Ledger Names
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table id="ledgerTable">
+
+                <thead>
+                    <tr>
+                        <th>SN</th>
+                        <th>Ledger Name (Account)</th>
+                        <th>Ledger Group (Account Group)</th>
+                        <th>Dr</th>
+                        <th>Cr</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td class="left copy-cell"
+                            data-ledger="Capital">
+                            Capital
+                            <button class="copy-btn"
+                                    onclick="copyText('Capital')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Capital</td>
+                        <td></td>
+                        <td>10,00,000</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>2</td>
+                        <td class="left copy-cell"
+                            data-ledger="Prabhu Bank Loan">
+                            Prabhu Bank Loan
+                            <button class="copy-btn"
+                                    onclick="copyText('Prabhu Bank Loan')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Secured Loan</td>
+                        <td></td>
+                        <td>15,00,000</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>3</td>
+                        <td class="left copy-cell"
+                            data-ledger="Bhandari Suppliers">
+                            Bhandari Suppliers
+                            <button class="copy-btn"
+                                    onclick="copyText('Bhandari Suppliers')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Sundry Creditors</td>
+                        <td></td>
+                        <td>80,000</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>4</td>
+                        <td class="left copy-cell"
+                            data-ledger="Runicha Traders">
+                            Runicha Traders
+                            <button class="copy-btn"
+                                    onclick="copyText('Runicha Traders')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Sundry Creditors</td>
+                        <td></td>
+                        <td>70,000</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>5</td>
+                        <td class="left copy-cell"
+                            data-ledger="Ramanand Traders">
+                            Ramanand Traders
+                            <button class="copy-btn"
+                                    onclick="copyText('Ramanand Traders')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Sundry Creditors</td>
+                        <td></td>
+                        <td>50,000</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>6</td>
+                        <td class="left copy-cell"
+                            data-ledger="OS Rent">
+                            OS Rent
+                            <button class="copy-btn"
+                                    onclick="copyText('OS Rent')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Outstanding Expenses</td>
+                        <td></td>
+                        <td>15,000</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>7</td>
+                        <td class="left copy-cell"
+                            data-ledger="Profit And Loss">
+                            Profit And Loss *
+                            <button class="copy-btn"
+                                    onclick="copyText('Profit And Loss *')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Primary (Profit &amp; Loss)</td>
+                        <td></td>
+                        <td>1,50,000</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>8</td>
+                        <td class="left copy-cell"
+                            data-ledger="Furniture & Fixture * 25%">
+                            Furniture &amp; Fixture * 25%
+                            <button class="copy-btn"
+                                    onclick="copyText('Furniture & Fixture * 25%')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Fixed Assets</td>
+                        <td>5,00,000</td>
+                        <td></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>9</td>
+                        <td class="left copy-cell"
+                            data-ledger="Machinery * 15%">
+                            Machinery * 15%
+                            <button class="copy-btn"
+                                    onclick="copyText('Machinery * 15%')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Fixed Assets</td>
+                        <td>7,00,000</td>
+                        <td></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>10</td>
+                        <td class="left copy-cell"
+                            data-ledger="Computers * 15%">
+                            Computers * 15%
+                            <button class="copy-btn"
+                                    onclick="copyText('Computers * 15%')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Fixed Assets</td>
+                        <td>2,00,000</td>
+                        <td></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>11</td>
+                        <td class="left copy-cell"
+                            data-ledger="BOK (Investment)">
+                            BOK (Investment)
+                            <button class="copy-btn"
+                                    onclick="copyText('BOK (Investment)')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Investment</td>
+                        <td>2,00,000</td>
+                        <td></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>12</td>
+                        <td class="left copy-cell"
+                            data-ledger="Advance Salary">
+                            Advance Salary
+                            <button class="copy-btn"
+                                    onclick="copyText('Advance Salary')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Loan And Advance Assets</td>
+                        <td>15,000</td>
+                        <td></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>13</td>
+                        <td class="left copy-cell"
+                            data-ledger="Anand & Sons">
+                            Anand &amp; Sons
+                            <button class="copy-btn"
+                                    onclick="copyText('Anand & Sons')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Sundry Debtors</td>
+                        <td>1,50,000</td>
+                        <td></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>14</td>
+                        <td class="left copy-cell"
+                            data-ledger="Mohindra & Co.">
+                            Mohindra &amp; Co.
+                            <button class="copy-btn"
+                                    onclick="copyText('Mohindra & Co.')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Sundry Debtors</td>
+                        <td>35,000</td>
+                        <td></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>15</td>
+                        <td class="left copy-cell"
+                            data-ledger="Kamal Enterprises">
+                            Kamal Enterprises
+                            <button class="copy-btn"
+                                    onclick="copyText('Kamal Enterprises')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Sundry Debtors</td>
+                        <td>65,000</td>
+                        <td></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>16</td>
+                        <td class="left copy-cell"
+                            data-ledger="Cash *">
+                            Cash *
+                            <button class="copy-btn"
+                                    onclick="copyText('Cash *')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Cash In Hand</td>
+                        <td>50,000</td>
+                        <td></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>17</td>
+                        <td class="left copy-cell"
+                            data-ledger="RBB Current A/c">
+                            RBB Current A/c
+                            <button class="copy-btn"
+                                    onclick="copyText('RBB Current A/c')">
+                                Copy
+                            </button>
+                        </td>
+                        <td>Bank Account</td>
+                        <td>5,00,000</td>
+                        <td></td>
+                    </tr>
+
+
+                    <tr>
+                        <td>18</td>
+                        <td class="left copy-cell"
+                            data-ledger="Stock *">
+                            Stock *
+                            <button class="copy-btn"
+                                    onclick="copyText('Stock *')">
+                                Copy
+                            </button>
+                        </td>
+                        <td></td>
+                        <td>4,50,000</td>
+                        <td></td>
+                    </tr>
+
+                </tbody>
+
+
+                <tfoot>
+
+                    <tr class="total-row">
+
+                        <td colspan="3">
+                            Total
+                        </td>
+
+                        <td>
+                            28,65,000
+                        </td>
+
+                        <td>
+                            28,65,000
+                        </td>
+
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+
+        <div class="meta">
+
+            <strong>VAT:</strong> 362514789
+            &nbsp;&nbsp;&nbsp;
+
+            <strong>Phone No.:</strong> 082-520017
+
+            <div class="note">
+                <strong>Note:</strong>
+                * भएका ledgers already created छन्,
+                just modify and put the opening amount.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- STOCK DETAILS -->
+    <!-- ========================= -->
+
+    <div class="section">
+
+        <div class="section-title">
+            Stock Details
+        </div>
+
+
+        <div class="toolbar">
+
+            <div class="search">
+
+                <input
+                    type="text"
+                    id="stockSearch"
+                    placeholder="Search product name..."
+                    onkeyup="searchStock()">
+
+            </div>
+
+
+            <button class="main-btn"
+                    onclick="copyAllProducts()">
+
+                📋 Copy All Product Names
+
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table id="stockTable">
+
+                <thead>
+
+                    <tr>
+                        <th>SN</th>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>Purchase Rate</th>
+                        <th>Amount</th>
+                        <th>Group</th>
+                        <th>Unit</th>
+                        <th>Tax Category</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <tr>
+                        <td>1</td>
+
+                        <td class="left copy-cell">
+                            SSD 250 GB
+                            <button class="copy-btn"
+                                    onclick="copyText('SSD 250 GB')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>30</td>
+
+                        <td>4000</td>
+
+                        <td class="copy-cell">
+                            120000
+                            <button class="copy-btn"
+                                    onclick="copyText('120000')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>Hard Disk</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>2</td>
+
+                        <td class="left copy-cell">
+                            HDD 500 GB
+                            <button class="copy-btn"
+                                    onclick="copyText('HDD 500 GB')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>22</td>
+                        <td>3500</td>
+
+                        <td class="copy-cell">
+                            77000
+                            <button class="copy-btn"
+                                    onclick="copyText('77000')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>Hard Disk</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>3</td>
+
+                        <td class="left copy-cell">
+                            Mouse wireless
+                            <button class="copy-btn"
+                                    onclick="copyText('Mouse wireless')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>15</td>
+                        <td>350</td>
+
+                        <td class="copy-cell">
+                            5250
+                            <button class="copy-btn"
+                                    onclick="copyText('5250')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>Mouse</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>4</td>
+
+                        <td class="left copy-cell">
+                            Mouse USB
+                            <button class="copy-btn"
+                                    onclick="copyText('Mouse USB')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>15</td>
+                        <td>150</td>
+
+                        <td class="copy-cell">
+                            2250
+                            <button class="copy-btn"
+                                    onclick="copyText('2250')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>Mouse</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>5</td>
+
+                        <td class="left copy-cell">
+                            Keyboard USB
+                            <button class="copy-btn"
+                                    onclick="copyText('Keyboard USB')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>20</td>
+                        <td>250</td>
+
+                        <td class="copy-cell">
+                            5000
+                            <button class="copy-btn"
+                                    onclick="copyText('5000')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>keyboard</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>6</td>
+
+                        <td class="left copy-cell">
+                            Keyboard wireless
+                            <button class="copy-btn"
+                                    onclick="copyText('Keyboard wireless')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>15</td>
+                        <td>1000</td>
+
+                        <td class="copy-cell">
+                            15000
+                            <button class="copy-btn"
+                                    onclick="copyText('15000')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>keyboard</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>7</td>
+
+                        <td class="left copy-cell">
+                            Samsung Monitor LCD 15"
+                            <button class="copy-btn"
+                                    onclick="copyText('Samsung Monitor LCD 15&quot;')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>10</td>
+                        <td>6000</td>
+
+                        <td class="copy-cell">
+                            60000
+                            <button class="copy-btn"
+                                    onclick="copyText('60000')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>Monitor</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>8</td>
+
+                        <td class="left copy-cell">
+                            RAM 2 GB DDR 3
+                            <button class="copy-btn"
+                                    onclick="copyText('RAM 2 GB DDR 3')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>10</td>
+                        <td>850</td>
+
+                        <td class="copy-cell">
+                            8500
+                            <button class="copy-btn"
+                                    onclick="copyText('8500')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>RAM</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>9</td>
+
+                        <td class="left copy-cell">
+                            Monitor Dell 19"
+                            <button class="copy-btn"
+                                    onclick="copyText('Monitor Dell 19&quot;')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>10</td>
+                        <td>7500</td>
+
+                        <td class="copy-cell">
+                            75000
+                            <button class="copy-btn"
+                                    onclick="copyText('75000')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>Monitor</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>10</td>
+
+                        <td class="left copy-cell">
+                            RAM 4 GB DDR 3
+                            <button class="copy-btn"
+                                    onclick="copyText('RAM 4 GB DDR 3')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>20</td>
+                        <td>1500</td>
+
+                        <td class="copy-cell">
+                            30000
+                            <button class="copy-btn"
+                                    onclick="copyText('30000')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>RAM</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                    <tr>
+                        <td>11</td>
+
+                        <td class="left copy-cell">
+                            Samsung Monitor 19"
+                            <button class="copy-btn"
+                                    onclick="copyText('Samsung Monitor 19&quot;')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>8</td>
+                        <td>6500</td>
+
+                        <td class="copy-cell">
+                            52000
+                            <button class="copy-btn"
+                                    onclick="copyText('52000')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td>Monitor</td>
+
+                        <td class="copy-cell">
+                            pcs
+                            <button class="copy-btn"
+                                    onclick="copyText('pcs')">
+                                Copy
+                            </button>
+                        </td>
+
+                        <td class="tax">13%</td>
+                    </tr>
+
+
+                </tbody>
+
+
+                <tfoot>
+
+                    <tr class="total-row">
+
+                        <td colspan="4">
+                            Grand Total
+                        </td>
+
+                        <td>
+                            4,50,000
+                        </td>
+
+                        <td colspan="3"></td>
+
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- SUMMARY -->
+    <!-- ========================= -->
+
+    <div class="section">
+
+        <div class="section-title">
+            Summary
+        </div>
+
+        <div class="summary-grid">
+
+            <div class="summary-box">
+                Balance Sheet
+                <strong>28,65,000</strong>
+            </div>
+
+            <div class="summary-box">
+                Cash
+                <strong>50,000</strong>
+            </div>
+
+            <div class="summary-box">
+                Bank
+                <strong>5,00,000</strong>
+            </div>
+
+            <div class="summary-box">
+                Sundry Creditors
+                <strong>2,00,000</strong>
+            </div>
+
+            <div class="summary-box">
+                Profit &amp; Loss
+                <strong>1,50,000</strong>
+            </div>
+
+            <div class="summary-box">
+                Sundry Debtors
+                <strong>2,50,000</strong>
+            </div>
+
+            <div class="summary-box">
+                Trial Balance
+                <strong>28,65,000</strong>
+            </div>
+
+            <div class="summary-box">
+                Stock Summary
+                <strong>4,50,000</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div style="margin-top:25px;text-align:right;">
+
+        <button class="main-btn"
+                onclick="window.print()">
+            🖨️ Print
+        </button>
+
+    </div>
+
+</div>
+
+
+<div id="toast" class="toast">
+    ✓ Copied
+</div>
+
+
+<script>
+
+/* =========================================
+   COPY ANY TEXT
+========================================= */
+
+let recentHighlightTimer = null;
+
+function clearRecentHighlight() {
+    const elements = document.querySelectorAll('.recent-copy');
+    elements.forEach(function(element) {
+        element.classList.remove('recent-copy');
+    });
+}
+
+function highlightRecentCopy(sourceElement) {
+    if (!sourceElement) return;
+
+    clearRecentHighlight();
+
+    const target =
+        sourceElement.closest('tr') ||
+        sourceElement.closest('td') ||
+        sourceElement.closest('.summary-box') ||
+        sourceElement;
+
+    if (target) {
+        target.classList.add('recent-copy');
+    }
+
+    if (recentHighlightTimer) {
+        clearTimeout(recentHighlightTimer);
+    }
+
+    recentHighlightTimer = setTimeout(function() {
+        clearRecentHighlight();
+    }, 2200);
+}
+
+function getCopyTextFromElement(element) {
+    if (!element) return '';
+
+    const dataText =
+        element.dataset.copyText ||
+        element.getAttribute('data-copy') ||
+        element.dataset.ledger ||
+        element.dataset.product;
+
+    if (dataText) {
+        return dataText;
+    }
+
+    const cloned = element.cloneNode(true);
+    cloned.querySelectorAll('.copy-btn').forEach(function(button) {
+        button.remove();
+    });
+
+    return cloned.textContent.trim().replace(/\s+/g, ' ');
+}
+
+function copyText(text, sourceElement = null) {
+
+    highlightRecentCopy(sourceElement);
+
+    navigator.clipboard.writeText(text)
+        .then(function() {
+
+            showToast("✓ " + text + " copied!");
+
+        })
+        .catch(function() {
+
+            const textarea =
+                document.createElement("textarea");
+
+            textarea.value = text;
+
+            document.body.appendChild(textarea);
+
+            textarea.select();
+
+            document.execCommand("copy");
+
+            textarea.remove();
+
+            showToast("✓ " + text + " copied!");
+        });
+}
+
+
+document.addEventListener('click', function(event) {
+    const trigger = event.target.closest('.copy-btn');
+    const textTarget = event.target.closest('.copy-cell');
+
+    if (!trigger && !textTarget) {
+        return;
+    }
+
+    const source = trigger || textTarget;
+    const value = getCopyTextFromElement(source);
+
+    if (!value) {
+        return;
+    }
+
+    event.stopImmediatePropagation();
+    copyText(value, source);
+}, true);
+
+
+/* =========================================
+   COPY ALL LEDGER NAMES
+========================================= */
+
+function copyAllLedgers() {
+
+    const cells =
+        document.querySelectorAll(
+            "#ledgerTable td[data-ledger]"
+        );
+
+    let names = [];
+
+    cells.forEach(function(cell) {
+        names.push(cell.dataset.ledger);
+    });
+
+    copyText(names.join("\n"));
+}
+
+
+/* =========================================
+   COPY ALL PRODUCT NAMES
+========================================= */
+
+function copyAllProducts() {
+
+    const rows =
+        document.querySelectorAll(
+            "#stockTable tbody tr"
+        );
+
+    let names = [];
+
+    rows.forEach(function(row) {
+
+        const cell = row.children[1];
+
+        if (cell) {
+
+            let text = cell.childNodes[0]
+                .textContent
+                .trim();
+
+            names.push(text);
+        }
+
+    });
+
+    copyText(names.join("\n"));
+}
+
+
+/* =========================================
+   LEDGER SEARCH
+========================================= */
+
+function searchLedger() {
+
+    const input =
+        document.getElementById("ledgerSearch");
+
+    const filter =
+        input.value.toLowerCase();
+
+    const rows =
+        document.querySelectorAll(
+            "#ledgerTable tbody tr"
+        );
+
+    rows.forEach(function(row) {
+
+        const name =
+            row.children[1]
+               .innerText
+               .toLowerCase();
+
+        if (name.includes(filter)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+}
+
+
+/* =========================================
+   STOCK SEARCH
+========================================= */
+
+function searchStock() {
+
+    const input =
+        document.getElementById("stockSearch");
+
+    const filter =
+        input.value.toLowerCase();
+
+    const rows =
+        document.querySelectorAll(
+            "#stockTable tbody tr"
+        );
+
+    rows.forEach(function(row) {
+
+        const name =
+            row.children[1]
+               .innerText
+               .toLowerCase();
+
+        if (name.includes(filter)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.innerText = message;
+
+    toast.classList.add("show");
+
+    setTimeout(function() {
+
+        toast.classList.remove("show");
+
+    }, 1800);
+}
+
+</script>
+
+</body>
+</html>
